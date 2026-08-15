@@ -1,0 +1,316 @@
+@import "tailwindcss";
+@import "./base.css";
+
+/* ==========================================================================
+   Lunar Silver — «Лунный денежный ритуал»
+   ========================================================================== */
+
+:root {
+  --bg-primary: #05080f;
+  --bg-card: #0a1020;
+  --accent: #c0c8e8;
+  --accent-moonlight: #e8f0ff;
+  --accent-gold: #d4a843;
+  --accent-contrast: #05080f;
+  --accent-safe: #9fb3d9;
+  --text-primary: #e8f0ff;
+  --text-secondary: #9099c0;
+  --border: #1b2340;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-golos), system-ui, sans-serif;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 70% 40% at 50% -5%, rgba(192, 200, 232, 0.16), transparent 65%),
+    radial-gradient(ellipse 50% 35% at 15% 30%, rgba(212, 168, 67, 0.06), transparent 70%),
+    var(--bg-primary);
+  background-attachment: fixed;
+}
+
+/* Звёздное поле */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 18%, rgba(232, 240, 255, 0.75), transparent),
+    radial-gradient(1.2px 1.2px at 28% 62%, rgba(232, 240, 255, 0.5), transparent),
+    radial-gradient(1.6px 1.6px at 47% 32%, rgba(232, 240, 255, 0.6), transparent),
+    radial-gradient(1.2px 1.2px at 68% 74%, rgba(232, 240, 255, 0.45), transparent),
+    radial-gradient(1.5px 1.5px at 82% 22%, rgba(232, 240, 255, 0.65), transparent),
+    radial-gradient(1.2px 1.2px at 91% 58%, rgba(232, 240, 255, 0.4), transparent);
+}
+
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  max-width: 16ch;
+  font-weight: 600;
+  color: var(--accent-moonlight);
+}
+
+.hero-mark {
+  background: rgba(192, 200, 232, 0.07);
+}
+
+/* --- Луна --- */
+
+.moon-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 36px 24px 32px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.moon-svg {
+  width: min(58vw, 190px);
+  height: auto;
+  filter: drop-shadow(0 0 34px rgba(192, 200, 232, 0.35));
+}
+
+.moon-date {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin: 22px 0 6px;
+}
+
+.moon-name {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 6vw, 46px);
+  font-weight: 600;
+  color: var(--accent-moonlight);
+  margin: 0 0 10px;
+  text-align: center;
+}
+
+.moon-short {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 44ch;
+  text-align: center;
+  margin: 0;
+}
+
+.ritual-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+  padding: 8px 18px;
+  border: 1px solid var(--accent-gold);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--accent-gold);
+}
+
+/* ==========================================================================
+   МЕХАНИКА ЦЕНЫ: календарь фаз
+   ========================================================================== */
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-primary);
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.cal-day[data-in="true"] {
+  border-color: var(--accent);
+  background: rgba(192, 200, 232, 0.08);
+  color: var(--text-primary);
+}
+
+.cal-day[data-today="true"] {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 18px -6px rgba(212, 168, 67, 0.7);
+}
+
+.cal-moon {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.35;
+}
+
+.cal-day[data-in="true"] .cal-moon {
+  opacity: 1;
+}
+
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(268px, 1fr));
+  gap: 18px;
+  margin-top: 36px;
+}
+
+.tier {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.tier:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.tier[data-featured="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(192, 200, 232, 0.3), 0 24px 60px -30px rgba(192, 200, 232, 0.55);
+}
+
+.tier-badge {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 14px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-contrast);
+  background: var(--accent);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Ряд лун — сколько дней открывает тариф */
+.tier-moons {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 18px;
+}
+
+.tier-moons i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  opacity: 0.28;
+}
+
+.tier-moons i[data-on="true"] {
+  opacity: 1;
+  background: var(--accent);
+}
+
+.tier h3 {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  margin: 0 0 5px;
+}
+
+.tier-tagline {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  margin: 0 0 16px;
+  min-height: 38px;
+}
+
+.tier-price {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.tier-price .now {
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: var(--accent-moonlight);
+}
+
+.tier-price .was {
+  font-size: 15px;
+  color: var(--text-secondary);
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.tier-price .off {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--accent-gold);
+}
+
+.tier-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+}
+
+.tier-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  margin-bottom: 9px;
+}
+
+.tier-features svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--accent);
+}
+
+.tier-cta {
+  margin-top: auto;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 14px 20px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 10px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.tier[data-featured="true"] .tier-cta,
+.tier:hover .tier-cta {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
